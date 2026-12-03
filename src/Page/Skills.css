@@ -1,0 +1,241 @@
+.skills-container {
+  width: 100%;
+  min-height: 800px;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  padding: 100px 130px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* เอฟเฟกต์ Spotlight บนพื้นหลัง */
+.skills-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    600px circle at var(--bg-x, 50%) var(--bg-y, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skills-container.is-hovered::before {
+  opacity: 1;
+}
+
+.skills-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- ฝั่งซ้าย --- */
+.skills-left {
+  flex: 1;
+  max-width: 550px;
+}
+
+.skills-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  color: #888888;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.skills-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  margin: 0 0 32px 0;
+  letter-spacing: -1px;
+}
+
+.dot-highlight {
+  color: #38bdf8;
+}
+
+.skills-description {
+  font-size: 0.95rem;
+  color: #a0a0a0;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+/* --- ฝั่งขวา (Grid) --- */
+.skills-right {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tools-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.badge-line {
+  width: 40px;
+  height: 2px;
+  background-color: #38bdf8;
+}
+
+.badge-text {
+  font-size: 0.85rem;
+  color: #38bdf8;
+  letter-spacing: 1px;
+}
+
+/* ตารางแสดงไอคอน */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.skill-card {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.skill-card:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.skill-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(30%);
+  transition: filter 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  filter: grayscale(0%);
+}
+
+.invert-icon {
+  filter: invert(1);
+}
+
+/* Tooltip แสดงชื่อเมื่อชี้เมาส์ */
+.tooltip {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background-color: #38bdf8;
+  color: #0d0d0d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px 4px 0 4px;
+  border-style: solid;
+  border-color: #38bdf8 transparent transparent transparent;
+}
+
+.skill-card:hover .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .skills-container {
+    padding: 60px 40px;
+  }
+
+  .skills-content {
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .skills-left {
+    max-width: 100%;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.skill-category-block {
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.category-title {
+  font-size: 0.9rem;
+  color: #38bdf8;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  .skills-container {
+    padding: 40px 20px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .skill-card {
+    width: 70px;
+    height: 70px;
+  }
+}

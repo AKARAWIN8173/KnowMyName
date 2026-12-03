@@ -1,0 +1,199 @@
+/* ===== ปุ่มเลือกอัลบั้ม (แนวนอน) + แผงที่เลื่อนลงมา ===== */
+.album-dd {
+  margin-top: 32px;
+}
+
+.album-dd-tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.album-dd-tab {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 18px 14px 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  text-align: left;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.album-dd-tab:hover {
+  border-color: var(--gold-line);
+  background: rgba(201, 164, 92, 0.05);
+}
+
+.album-dd-tab.is-open {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.08);
+}
+
+.album-dd-tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* รูปตัวอย่างเล็ก ๆ ซ้อนกัน 3 ใบ */
+.album-dd-thumbs {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 48px;
+}
+
+.album-dd-thumbs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid #f1eadc;
+  border-radius: 2px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+  transform: rotate(calc((var(--k) - 1) * 8deg)) translateX(calc((var(--k) - 1) * 4px));
+  z-index: calc(3 - var(--k));
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.album-dd-tab:hover .album-dd-thumbs img,
+.album-dd-tab.is-open .album-dd-thumbs img {
+  transform: rotate(calc((var(--k) - 1) * 12deg)) translateX(calc((var(--k) - 1) * 7px));
+}
+
+.album-dd-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.album-dd-text b {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.album-dd-text small {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.album-dd-tab.is-open .album-dd-text small {
+  color: var(--gold);
+}
+
+.album-dd-chevron {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  font-size: 16px;
+  line-height: 1;
+  padding-bottom: 6px;
+  color: var(--muted);
+  transition: transform 0.4s, border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.album-dd-tab.is-open .album-dd-chevron {
+  transform: rotate(180deg);
+  padding-bottom: 0;
+  padding-top: 6px;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+/* แผงอัลบั้ม: เลื่อนลงด้วย grid 0fr → 1fr */
+.album-dd-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.album-dd-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.album-dd-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.album-dd-panel.is-open .album-dd-inner {
+  overflow: visible;
+  animation: album-dd-in 0.5s ease;
+}
+
+.album-dd-panel .album {
+  margin-top: 8px;
+}
+
+@keyframes album-dd-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* แบบกะทัดรัด: ใช้เมื่อมี 3 อัลบั้มขึ้นไป และบนมือถือ (ยังเรียงแนวนอน) */
+.album-dd-tabs.is-compact .album-dd-tab {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.album-dd-tabs.is-compact .album-dd-thumbs {
+  margin-left: 6px;
+}
+
+.album-dd-tabs.is-compact .album-dd-chevron {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .album-dd-tabs {
+    gap: 8px;
+  }
+
+  .album-dd-tab {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .album-dd-thumbs {
+    width: 48px;
+    height: 36px;
+    margin-left: 6px;
+  }
+
+  .album-dd-text b {
+    font-size: 13px;
+  }
+
+  .album-dd-text small {
+    font-size: 11px;
+  }
+
+  .album-dd-chevron,
+  .album-dd-tabs.is-compact .album-dd-chevron {
+    display: none; /* จอแคบ: ใช้ขอบทองบอกว่าเปิดอยู่แทนลูกศร */
+  }
+}

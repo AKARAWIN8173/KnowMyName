@@ -1,0 +1,455 @@
+/* ---------- intro ---------- */
+.ap-hero {
+  overflow-x: clip; /* กันตัวหมากรุกล้นขอบจอ */
+  padding-top: 64px;
+  padding-bottom: 120px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ap-back {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 72px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.ap-back:hover {
+  color: var(--gold-light);
+  transform: translateX(-4px);
+}
+
+.ap-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr minmax(260px, 0.7fr);
+  gap: 96px;
+  align-items: end;
+}
+
+.ap-title {
+  font-size: clamp(48px, 7vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  margin-top: 18px;
+}
+
+.ap-title .dot {
+  color: var(--gold);
+}
+
+.ap-name-th {
+  font-size: 22px;
+  margin-top: 20px;
+  color: var(--gold-light);
+}
+
+.ap-name-th span {
+  color: var(--dim);
+}
+
+.ap-lead {
+  margin-top: 40px;
+  max-width: 720px;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.8;
+  color: #7a7a7a;
+}
+
+/* ภาษาไทยไม่มีช่องว่างระหว่างคำ — กันคำสำคัญถูกตัดกลางคำ (ภาษาอังกฤษตัดบรรทัดตามปกติ) */
+:lang(th) .ap-lead em,
+:lang(th) .ap-lead strong,
+:lang(th) .ap-lead .nb {
+  white-space: nowrap;
+}
+
+.ap-lead em {
+  font-style: normal;
+  color: var(--gold-light);
+}
+
+.ap-lead strong {
+  font-weight: 500;
+  color: #fff;
+}
+
+.ap-roles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.ap-roles li {
+  font-size: 13px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  color: #d6d6d6;
+}
+
+.ap-photo {
+  position: relative;
+  width: 100%;
+}
+
+.ap-photo .collage {
+  position: relative;
+  z-index: 1;
+}
+
+/* ตัวหมากรุก: สีดำเดิม + ขอบเรืองแสงทอง ให้มองเห็นบนพื้นดำ */
+.ap-chess {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 1px var(--gold)) drop-shadow(0 0 26px rgba(201, 164, 92, 0.32));
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* King: อยู่ซ้ายล่าง */
+.ap-chess--king {
+  width: 32%;
+  left: -18%;
+  bottom: -6%;
+  transform: rotate(-5deg);
+}
+
+/* Knight: อยู่ขวาบน — กลับด้านให้หันหน้าเข้าหารูป */
+.ap-chess--knight {
+  width: 42%;
+  right: -24%;
+  top: -14%;
+  transform: scaleX(-1) rotate(-6deg);
+}
+
+/* ชี้ที่รูป: หมากรุกขยับออกเล็กน้อย */
+.ap-photo:hover .ap-chess--king {
+  transform: rotate(-8deg) translate(-12px, 6px);
+}
+
+.ap-photo:hover .ap-chess--knight {
+  transform: scaleX(-1) rotate(-9deg) translate(-12px, -10px);
+}
+
+/* ---------- blocks ---------- */
+.ap-content {
+  padding-top: 40px;
+  padding-bottom: 140px;
+}
+
+.ap-block {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 64px;
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ap-block-head {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.ap-block-head span {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.ap-block-head h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- placeholder (ข้อมูลที่ยังไม่ได้กรอก) ---------- */
+.is-placeholder {
+  color: #4f4f4f !important;
+  text-decoration: underline dashed rgba(201, 164, 92, 0.35);
+  text-underline-offset: 6px;
+}
+
+/* ---------- facts ---------- */
+.ap-facts {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ap-facts > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.4s;
+}
+
+.ap-facts > div:hover {
+  border-bottom-color: var(--gold);
+}
+
+.ap-facts dt {
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.ap-facts dd {
+  font-size: 17px;
+  color: #e6e6e6;
+}
+
+/* ---------- timeline ---------- */
+.ap-timeline {
+  list-style: none;
+  border-left: 1px solid var(--line-2);
+}
+
+.ap-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 0 0 48px 36px;
+}
+
+.ap-timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.ap-timeline > li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #000;
+  border: 1px solid var(--gold);
+}
+
+.ap-timeline > li:first-child::before {
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.ap-period {
+  white-space: nowrap; /* วันที่อยู่บรรทัดเดียว */
+  font-size: 14px;
+  color: var(--gold);
+  padding-top: 2px;
+}
+
+.ap-timeline h3 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ap-place {
+  font-size: 15px;
+  color: #cfcfcf;
+  margin-top: 6px;
+}
+
+.ap-note {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.ap-roles-sm {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ap-roles-sm li {
+  font-size: 13px;
+  padding: 6px 13px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  color: #e6e6e6;
+}
+
+.ap-points {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ap-points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.ap-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ---------- chips ---------- */
+.ap-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ap-chips li {
+  font-size: 15px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: #e6e6e6;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.ap-chips li:not(.is-placeholder):hover {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.06);
+}
+
+.ap-chips li.is-placeholder {
+  border-style: dashed;
+  text-decoration: none;
+}
+
+/* ---------- goal ---------- */
+.ap-goal {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.6;
+  color: #e6e6e6;
+}
+
+.ap-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.ap-link {
+  font-size: 15px;
+  color: var(--muted);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.ap-link:hover {
+  color: var(--gold-light);
+}
+
+/* ---------- responsive ---------- */
+/* จอกลาง: ย้ายวันที่ไปอยู่เหนือหัวข้อ เนื้อหาจะได้มีพื้นที่เต็ม */
+@media (max-width: 1240px) {
+  .ap-timeline > li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .ap-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ap-photo {
+    max-width: 380px;
+    order: -1;
+    margin-left: 14%;
+  }
+
+  .ap-block {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .ap-photo {
+    width: 66%;
+    max-width: none;
+    margin: 36px 0 8px 18%;
+  }
+
+  .ap-chess--king {
+    width: 30%;
+    left: -20%;
+  }
+
+  .ap-chess--knight {
+    width: 40%;
+    right: -26%;
+    top: -12%;
+  }
+
+  .ap-back {
+    margin-bottom: 40px;
+  }
+
+  .ap-hero {
+    padding-bottom: 80px;
+  }
+
+  .ap-facts > div {
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+  }
+
+  .ap-timeline > li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-left: 24px;
+  }
+
+  .ap-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- หมากรุกลอยขึ้นลงเบา ๆ ----------
+   ใช้ property translate / rotate จึงไม่ชนกับ transform ตอนชี้เมาส์ */
+.ap-chess--king {
+  animation: ap-chess-king 6s ease-in-out infinite;
+}
+
+.ap-chess--knight {
+  animation: ap-chess-knight 7.5s ease-in-out -1.5s infinite;
+}
+
+@keyframes ap-chess-king {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: -4px -12px; rotate: -1.5deg; }
+}
+
+@keyframes ap-chess-knight {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 5px -14px; rotate: 2deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-chess {
+    animation: none;
+  }
+}

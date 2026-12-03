@@ -1,0 +1,243 @@
+/* ---------- head ---------- */
+.skills-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 460px);
+  gap: 64px;
+  align-items: end;
+}
+
+.skills-intro p {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.skills-intro p b {
+  color: #fff;
+  font-weight: 500;
+}
+
+.skills-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+}
+
+.skills-meta b {
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+.skills-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.skills-legend i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* ---------- list ---------- */
+.skills-list {
+  list-style: none;
+  margin-top: 88px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.skills-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px minmax(220px, 320px) 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* เส้นทองวิ่งตอน hover */
+.skills-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.skills-row:hover::after {
+  transform: scaleX(1);
+}
+
+.skills-num {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+
+.skills-row:hover .skills-num {
+  color: var(--gold);
+}
+
+.skills-cat h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.skills-cat p {
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+
+/* ---------- chips ---------- */
+.skills-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  color: #d6d6d6;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.chip img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s;
+}
+
+.chip.is-invert img {
+  filter: invert(1); /* โลโก้สีดำ (Express) ให้กลับเป็นขาวบนพื้นดำ */
+}
+
+/* โลโก้สีเข้ม (MySQL) — ใส่พื้นสว่างให้มองเห็นบนพื้นดำ */
+.chip.is-light img {
+  background: #eef2f3;
+  border-radius: 5px;
+  padding: 2px;
+}
+
+.chip-text {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #fb015b, #d63aff);
+  border-radius: 5px;
+  transition: transform 0.3s;
+}
+
+/* hover: แสดงสีจริงของไอคอน + ขอบทอง */
+.chip:hover {
+  border-color: var(--gold-line);
+  color: #fff;
+  background: rgba(201, 164, 92, 0.06);
+  transform: translateY(-2px);
+}
+
+.chip:hover img {
+  transform: scale(1.12);
+}
+
+.chip:hover .chip-text {
+  transform: scale(1.12);
+}
+
+/* core stack */
+.chip.is-core {
+  border-color: var(--gold-line);
+  color: var(--gold-light);
+}
+
+.chip.is-core::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  .skills-head {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .skills-row {
+    grid-template-columns: 56px 1fr;
+    row-gap: 20px;
+  }
+
+  .skills-chips {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-list {
+    margin-top: 56px;
+  }
+
+  .skills-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 28px 0;
+  }
+
+  .skills-chips {
+    grid-column: auto;
+  }
+
+  .skills-cat h3 {
+    font-size: 21px;
+  }
+
+  .chip {
+    font-size: 14px;
+    padding: 8px 14px 8px 10px;
+  }
+
+  .skills-legend {
+    margin-left: 0;
+  }
+}

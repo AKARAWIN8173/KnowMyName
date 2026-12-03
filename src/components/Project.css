@@ -1,0 +1,245 @@
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.project-head p {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: right;
+}
+
+.project-list {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+}
+
+.project-box {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-box:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.project-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.project-img > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.project-box:hover .project-img > img,
+.project-box:hover .pv-browser {
+  transform: translateY(-6px);
+}
+
+.project-empty {
+  position: absolute;
+  inset: 28px;
+  border: 1.5px dashed var(--gold-line);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.project-empty b {
+  display: block;
+  color: #bdbdbd;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+
+.project-num {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+}
+
+.project-info h3 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 14px 0 16px;
+}
+
+.project-info h3.is-placeholder {
+  color: #4d4d4d;
+  font-weight: 500;
+}
+
+.project-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 32px;
+}
+
+.project-tags span {
+  font-size: 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: #cfcfcf;
+}
+
+.project-info .btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.project-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 72px;
+}
+
+/* อัลบั้มภาพหน้าจอในการ์ดผลงาน */
+.project-img--album {
+  overflow: visible;
+  background: none;
+  aspect-ratio: auto;
+}
+
+.project-img--album .album {
+  margin-top: 0;
+}
+
+.project-img--album .album-stack {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* ---------- mini preview ของเว็บนี้ ---------- */
+.pv-browser {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  bottom: -1px;
+  background: #000;
+  border: 1px solid var(--line-2);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+
+.pv-bar {
+  height: 30px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.pv-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #333;
+}
+
+.pv-body {
+  position: relative;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.pv-roles {
+  position: absolute;
+  left: 4%;
+  top: 6%;
+  font-size: 9px;
+  line-height: 1.7;
+  color: #888;
+}
+
+.pv-arch {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  width: 27%;
+  aspect-ratio: 150 / 186;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+
+.pv-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pv-name {
+  font-family: 'Times New Roman', Times, serif;
+  position: absolute;
+  left: 11%;
+  top: 50%;
+  font-size: 11cqw;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  background: linear-gradient(90deg, #fff, #d4b06a 60%, #8c6a2c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pv-alias {
+  font-family: 'Times New Roman', Times, serif;
+  position: absolute;
+  left: 11.5%;
+  top: 68%;
+  font-size: 3cqw;
+  letter-spacing: 0.5em;
+  color: #bbb;
+  font-weight: 300;
+}
+
+@media (max-width: 960px) {
+  .project-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-head p {
+    text-align: left;
+  }
+
+  .project-box {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 44px 0;
+  }
+}
