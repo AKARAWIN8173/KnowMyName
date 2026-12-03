@@ -17,6 +17,7 @@ import obs6 from '../assets/esport-obs/obs-6.jpg';
 import obs7 from '../assets/esport-obs/obs-7.jpg';
 import { useLang } from '../i18n/context';
 import './ProjectDetail.css';
+import { BASE, url } from '../utils/url';
 
 /*
   ===== หน้ารายละเอียดผลงาน (project.html?id=...) =====
@@ -119,7 +120,7 @@ const PROJECTS = {
     pages: [
       {
         name: L('Home', 'หน้าแรก'),
-        href: '/',
+        href: url(''),
         desc: L(
           'Hero, About me, Skills, Projects and Contact',
           'Hero, About me, Skills, Projects และ Contact',
@@ -127,7 +128,7 @@ const PROJECTS = {
       },
       {
         name: L('Know Me', 'ทำความรู้จักผม'),
-        href: '/about.html',
+        href: url('about.html'),
         desc: L(
           'Background, education, experience and photo albums',
           'ประวัติ การศึกษา ประสบการณ์ และอัลบั้มผลงาน',
@@ -135,7 +136,7 @@ const PROJECTS = {
       },
       {
         name: L('All Projects', 'ผลงานทั้งหมด'),
-        href: '/projects.html',
+        href: url('projects.html'),
         desc: L('A list of projects pulled from GitHub', 'รายการผลงานที่ดึงมาจาก GitHub'),
       },
     ],
@@ -335,19 +336,19 @@ const ProjectDetail = () => {
 
   return (
     <>
-      <Navbar base="/" />
+      <Navbar base={BASE} />
       <main className="project-detail">
         {!project ? (
           <section id="home" className="container pd-missing">
             <h1>{t(L('Project not found', 'ไม่พบผลงานนี้'))}</h1>
-            <a href="/projects.html" className="btn">
+            <a href={url('projects.html')} className="btn">
               ← {t(L('Back to all projects', 'กลับไปหน้าผลงานทั้งหมด'))}
             </a>
           </section>
         ) : (
           <>
             <section id="home" className="container pd-hero">
-              <a href="/projects.html" className="pd-back">
+              <a href={url('projects.html')} className="pd-back">
                 ← {t(L('All projects', 'ผลงานทั้งหมด'))}
               </a>
               <span className="section-subtitle">Project</span>
@@ -401,7 +402,7 @@ const ProjectDetail = () => {
                     {t(l.label)} <span>→</span>
                   </a>
                 ))}
-                <a href="/projects.html" className="btn">
+                <a href={url('projects.html')} className="btn">
                   {t(L('All projects', 'ผลงานทั้งหมด'))} <span>→</span>
                 </a>
               </div>
@@ -410,7 +411,7 @@ const ProjectDetail = () => {
         )}
       </main>
       <Lightbox images={featureImages} index={featureIndex} onChange={setFeatureIndex} />
-      <Footer base="/" />
+      <Footer base={BASE} />
     </>
   );
 };

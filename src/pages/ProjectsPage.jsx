@@ -5,6 +5,7 @@ import shot1 from '../assets/portfolio/shot-1.jpg';
 import web1 from '../assets/esport-web/web-1.jpg';
 import './ProjectsPage.css';
 import { useLang } from '../i18n/context';
+import { BASE, url } from '../utils/url';
 
 /*
   ===== หน้า "ผลงานทั้งหมด" (projects.html) =====
@@ -36,7 +37,7 @@ const EXTRA = {
       'ESLint',
     ],
     cover: shot1,
-    link: '/project.html?id=knowmyname',
+    link: url('project.html?id=knowmyname'),
   },
   EsportKpp: {
     title: 'Esport Academy League 2027',
@@ -46,7 +47,7 @@ const EXTRA = {
     },
     tags: ['Laravel', 'PHP', 'HTML', 'CSS', 'JavaScript'],
     cover: web1,
-    link: '/project.html?id=esport',
+    link: url('project.html?id=esport'),
   },
   PJPOS: {
     title: 'POS Management System',
@@ -138,10 +139,10 @@ const ProjectsPage = () => {
 
   return (
     <>
-      <Navbar base="/" />
+      <Navbar base={BASE} />
       <main className="projects-page">
         <section id="home" className="pp-hero container">
-          <a href="/#project" className="pp-back">
+          <a href={url('#project')} className="pp-back">
             ← {t({ en: 'Back to home', th: 'กลับหน้าหลัก' })}
           </a>
           <div className="pp-head">
@@ -262,7 +263,7 @@ const ProjectsPage = () => {
           )}
         </section>
       </main>
-      <Footer base="/" />
+      <Footer base={BASE} />
     </>
   );
 };

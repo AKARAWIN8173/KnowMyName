@@ -34,6 +34,7 @@ import chessKing from '../assets/chess/king.webp';
 import profile from '../assets/profile.jpg';
 import { useLang } from '../i18n/context';
 import './AboutPage.css';
+import { BASE, url } from '../utils/url';
 
 /*
   ===== หน้า "ทำความรู้จักผม" (about.html) =====
@@ -348,11 +349,11 @@ const AboutPage = () => {
   const { lang, t } = useLang();
   return (
     <>
-      <Navbar base="/" />
+      <Navbar base={BASE} />
       <main className="about-page">
         {/* ---------- Intro ---------- */}
         <section id="home" className="ap-hero container">
-          <a href="/#about" className="ap-back">
+          <a href={url('#about')} className="ap-back">
             ← {t(L('Back to home', 'กลับหน้าหลัก'))}
           </a>
 
@@ -449,17 +450,17 @@ const AboutPage = () => {
               {data.goal}
             </T>
             <div className="ap-actions">
-              <a href="/#project" className="btn btn--solid">
+              <a href={url('#project')} className="btn btn--solid">
                 {t(L('See my work', 'ดูผลงานของผม'))} <span>→</span>
               </a>
-              <a href="/#skills" className="ap-link">
+              <a href={url('#skills')} className="ap-link">
                 {t(L('Skills', 'ทักษะและความสามารถ'))}
               </a>
             </div>
           </Block>
         </div>
       </main>
-      <Footer base="/" />
+      <Footer base={BASE} />
     </>
   );
 };

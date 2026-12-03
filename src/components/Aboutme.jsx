@@ -2,6 +2,7 @@ import './Aboutme.css';
 import me2 from '../assets/me2.jpg';
 import TornCollage from './TornCollage';
 import { useLang } from '../i18n/context';
+import { url } from '../utils/url';
 
 const facts = [
   { label: { en: 'Name', th: 'ชื่อ' }, value: { en: 'Akarawin Tyesang', th: 'อัครวินท์ ต่ายแสง' } },
@@ -69,7 +70,7 @@ const Aboutme = () => {
           </dl>
 
           <div className="about-actions">
-            <a href="/about.html" className="btn btn--solid">
+            <a href={url('about.html')} className="btn btn--solid">
               {t({ en: 'Know me', th: 'ทำความรู้จักผม' })} <span>→</span>
             </a>
           </div>

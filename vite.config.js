@@ -3,7 +3,10 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+// build สำหรับ GitHub Pages → เว็บอยู่ที่ https://akarawin8173.github.io/KnowMyName/
+// ตอน dev (npm run dev) ยังใช้ '/' เหมือนเดิม
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/KnowMyName/' : '/',
   plugins: [react()],
   build: {
     rollupOptions: {
@@ -15,4 +18,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

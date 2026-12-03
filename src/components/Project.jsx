@@ -11,6 +11,7 @@ import shot2 from '../assets/portfolio/shot-2.jpg';
 import shot3 from '../assets/portfolio/shot-3.jpg';
 import TornAlbum from './TornAlbum';
 import { useLang } from '../i18n/context';
+import { url } from '../utils/url';
 
 /*
   เพิ่ม/แก้ผลงานได้ที่ array นี้
@@ -49,7 +50,7 @@ const projects = [
       },
       { src: shot3, alt: { en: 'Contact section and footer', th: 'ส่วนติดต่อและ Footer' } },
     ],
-    link: '/project.html?id=knowmyname',
+    link: url('project.html?id=knowmyname'),
   },
   {
     title: 'Esport Academy League 2027',
@@ -94,7 +95,7 @@ const projects = [
         },
       },
     ],
-    link: '/project.html?id=esport',
+    link: url('project.html?id=esport'),
   },
 ];
 
@@ -190,7 +191,7 @@ const Project = () => {
       </div>
 
       <div className="project-all">
-        <a href="/projects.html" className="btn btn--solid">
+        <a href={url('projects.html')} className="btn btn--solid">
           {t({ en: 'View all projects', th: 'ดูผลงานทั้งหมด' })} <span>→</span>
         </a>
       </div>
