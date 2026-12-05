@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import './Footer.css';
 import { openContact } from '../utils/contact';
-import facebook from '../assets/facebook.svg';
-import instagram from '../assets/instagram.svg';
-import tiktok from '../assets/tiktok.svg';
+import facebook from '../assets/icons/facebook.svg';
+import instagram from '../assets/icons/instagram.svg';
+import tiktok from '../assets/icons/tiktok.svg';
 import { useLang } from '../i18n/context';
 
 const EMAIL = 'tmzolokung@gmail.com';

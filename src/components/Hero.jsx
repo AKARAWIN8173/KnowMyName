@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import './Hero.css';
 import profile from '../assets/profile.jpg';
-import facebook from '../assets/facebook.svg';
-import instagram from '../assets/instagram.svg';
-import tiktok from '../assets/tiktok.svg';
+import facebook from '../assets/icons/facebook.svg';
+import instagram from '../assets/icons/instagram.svg';
+import tiktok from '../assets/icons/tiktok.svg';
 import MarqueeBanner from './MarqueeBanner';
 import chessKing from '../assets/chess/king.webp';
 import chessKnight from '../assets/chess/knight.webp';
