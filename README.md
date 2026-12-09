@@ -1,6 +1,6 @@
 # KnowMyName — Akarawin Tyesang Portfolio
 
-Personal portfolio of **Akarawin Tyesang (Tham)** — Full Stack & Backend Developer,
+Personal portfolio of **Akarawin Tyesang (Time)** — Full Stack & Backend Developer,
 IT student at Kamphaeng Phet Technical College.
 
 **Live site:** https://akarawin8173.github.io/KnowMyName/

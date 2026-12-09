@@ -8,7 +8,7 @@ import './TornCollage.css';
   - position  : object-position ของรูป
 */
 const TornCollage = ({ src, alt, label = 'No.101', name, position = '40% 40%', className = '' }) => (
-  <div className={`collage ${className}`.trim()}>
+  <div className={`collage ${className}`.trim()} data-scroll-fade>
     <div className="collage-paper collage-paper--back" aria-hidden="true">
       <div />
     </div>

@@ -1,12 +1,14 @@
 import './Aboutme.css';
 import me2 from '../assets/me2.jpg';
 import TornCollage from './TornCollage';
+import ScrollType from './ScrollType';
+import ProfileIntro from './ProfileIntro';
 import { useLang } from '../i18n/context';
 import { url } from '../utils/url';
 
 const facts = [
   { label: { en: 'Name', th: 'ชื่อ' }, value: { en: 'Akarawin Tyesang', th: 'อัครวินท์ ต่ายแสง' } },
-  { label: { en: 'Nickname', th: 'ชื่อเล่น' }, value: { en: 'Tham / Nirun', th: 'ธาม / นิรันด์' } },
+  { label: { en: 'Nickname', th: 'ชื่อเล่น' }, value: { en: 'Time / Niland', th: 'ธาม / นิรันด์' } },
   {
     label: { en: 'Education', th: 'การศึกษา' },
     value: { en: 'Higher Vocational Diploma in IT', th: 'ปวส. สาขาเทคโนโลยีสารสนเทศ' },
@@ -22,55 +24,42 @@ const facts = [
 ];
 
 const Aboutme = () => {
-  const { lang, t } = useLang();
+  const { t } = useLang();
   return (
     <section id="about" className="section container about">
       <header className="about-head">
         <div>
-          <span className="section-subtitle">I am Akarawin</span>
-          <h2 className="section-title">
-            ABOUT ME<span className="dot">.</span>
+          <span className="section-subtitle" data-scroll-fade>I am Akarawin</span>
+          <h2 className="section-title" data-scroll-fade>
+            <ScrollType dot>ABOUT ME</ScrollType>
           </h2>
         </div>
-        <span className="about-tag">101 — Know my name</span>
+        <span className="about-tag" data-scroll-fade>101 — Know my name</span>
       </header>
 
       <div className="about-grid">
         <figure className="about-photo">
           <TornCollage src={me2} alt={t(facts[0].value)} name="Akarawin Tyesang" />
 
-          <figcaption>
+          <figcaption data-scroll-fade>
             <span>©2026</span>
           </figcaption>
         </figure>
 
         <div className="about-body">
-          {lang === 'th' ? (
-            <p className="about-lead">
-              สวัสดีครับ ผมชื่อ <em>อัครวินท์ ต่ายแสง</em> <span className="nb">ชื่อเล่น</span> <em>ธาม</em>{' '}
-              หรือจะเรียก <em>นิรันด์</em> ก็ได้ครับ ปัจจุบันกำลังศึกษาอยู่ระดับ <strong>ปวส.</strong>{' '}
-              <strong>สาขาเทคโนโลยีสารสนเทศ</strong> ที่ <strong>วิทยาลัยเทคนิคกำแพงเพชร</strong>
-            </p>
-          ) : (
-            <p className="about-lead">
-              Hi, I&apos;m <em>Akarawin Tyesang</em> — you can call me <em>Tham</em> or{' '}
-              <em>Nirun</em>. I&apos;m currently studying for a{' '}
-              <strong>Higher Vocational Diploma</strong> in <strong>Information Technology</strong>{' '}
-              at <strong>Kamphaeng Phet Technical College</strong>.
-            </p>
-          )}
+          <ProfileIntro className="about-lead" />
 
           <dl className="about-facts">
             {facts.map((fact) => (
               <div key={fact.label.en}>
-                <dt>{t(fact.label)}</dt>
-                <dd>{t(fact.value)}</dd>
+                <dt data-scroll-fade>{t(fact.label)}</dt>
+                <dd data-scroll-fade><ScrollType>{t(fact.value)}</ScrollType></dd>
               </div>
             ))}
           </dl>
 
           <div className="about-actions">
-            <a href={url('about.html')} className="btn btn--solid">
+            <a href={url('about.html')} className="btn btn--solid" data-scroll-fade>
               {t({ en: 'Know me', th: 'ทำความรู้จักผม' })} <span>→</span>
             </a>
           </div>

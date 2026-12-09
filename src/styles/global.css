@@ -15,6 +15,7 @@
   --gold-line: rgba(201, 164, 92, 0.35);
   --gutter: 96px;
   --font: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wordmark-font: 'Times New Roman', Times, serif;
 }
 
 html {
@@ -63,6 +64,44 @@ button {
 
 main {
   padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-fade-pending:not(:focus-within, :focus-visible *, :target) {
+    opacity: 0;
+  }
+
+  .scroll-fade-in {
+    animation: scroll-fade-in 4s cubic-bezier(0.16, 1, 0.3, 1) var(--scroll-fade-delay, 0ms) backwards;
+  }
+
+  .scroll-fade-in > .scroll-type > .scroll-type-letter {
+    animation: scroll-fade-in 1ms step-end
+      calc(var(--scroll-fade-delay, 0ms) + var(--scroll-type-delay)) backwards;
+  }
+
+  .scroll-fade-in:is(:focus-within, :focus-visible *, :target) {
+    --scroll-fade-from: 1;
+  }
+}
+
+@keyframes scroll-fade-in {
+  from { opacity: var(--scroll-fade-from, 0); }
+  to { opacity: 1; }
+}
+
+.scroll-type {
+  white-space: pre-line;
+}
+
+.scroll-type-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
 }
 
 .container {

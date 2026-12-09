@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ScrollType from '../components/ScrollType';
 import shot1 from '../assets/portfolio/shot-1.jpg';
 import web1 from '../assets/esport-web/web-1.jpg';
 import './ProjectsPage.css';
 import { useLang } from '../i18n/context';
 import { BASE, url } from '../utils/url';
+import useScrollFade from '../utils/useScrollFade';
 
 /*
   ===== หน้า "ผลงานทั้งหมด" (projects.html) =====
@@ -100,6 +102,7 @@ const ProjectsPage = () => {
   const cached = readCache();
   const [repos, setRepos] = useState(cached ?? []);
   const [status, setStatus] = useState(cached ? 'done' : 'loading');
+  useScrollFade();
 
   useEffect(() => {
     if (cached) return undefined;
@@ -142,14 +145,14 @@ const ProjectsPage = () => {
       <Navbar base={BASE} />
       <main className="projects-page">
         <section id="home" className="pp-hero container">
-          <a href={url('#project')} className="pp-back">
+          <a href={url('#project')} className="pp-back" data-scroll-fade>
             ← {t({ en: 'Back to home', th: 'กลับหน้าหลัก' })}
           </a>
           <div className="pp-head">
             <div>
-              <span className="section-subtitle">All work</span>
-              <h1 className="pp-title">
-                PROJECTS<span className="dot">.</span>
+              <span className="section-subtitle" data-scroll-fade>All work</span>
+              <h1 className="pp-title" data-scroll-fade>
+                <ScrollType dot>PROJECTS</ScrollType>
               </h1>
             </div>
             <a
@@ -157,6 +160,7 @@ const ProjectsPage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="pp-gh"
+              data-scroll-fade
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 1.5a10.5 10.5 0 0 0-3.3 20.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.5z" />
@@ -180,7 +184,7 @@ const ProjectsPage = () => {
 
           {status === 'error' && (
             <div className="pp-error">
-              <p>
+              <p data-scroll-fade>
                 {t({
                   en: "Couldn't load data from GitHub (too many requests, perhaps). Please try again in a moment.",
                   th: 'โหลดข้อมูลจาก GitHub ไม่สำเร็จ (อาจเรียกข้อมูลบ่อยเกินไป ลองใหม่ในอีกสักครู่)',
@@ -191,6 +195,7 @@ const ProjectsPage = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
+                data-scroll-fade
               >
                 {t({ en: 'See my work on GitHub', th: 'ดูผลงานบน GitHub' })} <span>↗</span>
               </a>
@@ -206,51 +211,51 @@ const ProjectsPage = () => {
                 return (
                   <article key={repo.name} className={`pp-card ${extra.cover ? 'has-cover' : ''}`}>
                     {extra.cover && (
-                      <div className="pp-cover">
+                      <div className="pp-cover" data-scroll-fade>
                         <img src={extra.cover} alt={extra.title || repo.name} loading="lazy" />
                       </div>
                     )}
                     <div className="pp-body">
                       <div className="pp-meta">
                         {repo.language && (
-                          <span className="pp-lang">
+                          <span className="pp-lang" data-scroll-fade>
                             <i
                               style={{ background: LANG_COLORS[repo.language] || 'var(--muted)' }}
                             />
                             {repo.language}
                           </span>
                         )}
-                        {repo.stars > 0 && <span>★ {repo.stars}</span>}
-                        <span>
+                        {repo.stars > 0 && <span data-scroll-fade>★ {repo.stars}</span>}
+                        <span data-scroll-fade>
                           {t({ en: 'Updated', th: 'อัปเดต' })} {formatDate(repo.updated)}
                         </span>
                       </div>
 
-                      <h2>{extra.title || repo.name}</h2>
-                      {extra.title && <p className="pp-repo">{repo.name}</p>}
-                      <p className={`pp-text ${description ? '' : 'is-empty'}`}>
+                      <h2 data-scroll-fade><ScrollType>{extra.title || repo.name}</ScrollType></h2>
+                      {extra.title && <p className="pp-repo" data-scroll-fade>{repo.name}</p>}
+                      <p className={`pp-text ${description ? '' : 'is-empty'}`} data-scroll-fade>
                         {description || t({ en: 'No description yet', th: 'ยังไม่มีคำอธิบาย' })}
                       </p>
 
                       {tags.length > 0 && (
                         <div className="pp-tags">
                           {tags.map((tag) => (
-                            <span key={tag}>{tag}</span>
+                            <span key={tag} data-scroll-fade>{tag}</span>
                           ))}
                         </div>
                       )}
 
                       <div className="pp-links">
-                        <a href={repo.url} target="_blank" rel="noopener noreferrer">
+                        <a href={repo.url} target="_blank" rel="noopener noreferrer" data-scroll-fade>
                           GitHub <span>↗</span>
                         </a>
                         {repo.homepage && (
-                          <a href={repo.homepage} target="_blank" rel="noopener noreferrer">
+                          <a href={repo.homepage} target="_blank" rel="noopener noreferrer" data-scroll-fade>
                             Live demo <span>↗</span>
                           </a>
                         )}
                         {extra.link && (
-                          <a href={extra.link}>
+                          <a href={extra.link} data-scroll-fade>
                             {t({ en: 'View more', th: 'ดูเพิ่มเติม' })} <span>→</span>
                           </a>
                         )}

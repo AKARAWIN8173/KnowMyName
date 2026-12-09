@@ -3,6 +3,7 @@ import Lightbox from '../components/Lightbox';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import TornAlbum from '../components/TornAlbum';
+import ScrollType from '../components/ScrollType';
 import shot1 from '../assets/portfolio/shot-1.jpg';
 import shot2 from '../assets/portfolio/shot-2.jpg';
 import shot3 from '../assets/portfolio/shot-3.jpg';
@@ -18,6 +19,7 @@ import obs7 from '../assets/esport-obs/obs-7.jpg';
 import { useLang } from '../i18n/context';
 import './ProjectDetail.css';
 import { BASE, url } from '../utils/url';
+import useScrollFade from '../utils/useScrollFade';
 
 /*
   ===== หน้ารายละเอียดผลงาน (project.html?id=...) =====
@@ -243,7 +245,7 @@ const sections = (project, openFeature, t) =>
     project.overview && {
       key: 'overview',
       title: L('Overview', 'ภาพรวม'),
-      body: <p className="pd-overview">{t(project.overview)}</p>,
+      body: <p className="pd-overview" data-scroll-fade>{t(project.overview)}</p>,
     },
     project.features && {
       key: 'features',
@@ -256,6 +258,7 @@ const sections = (project, openFeature, t) =>
                 <button
                   type="button"
                   className="pd-feature-img"
+                  data-scroll-fade
                   onClick={() => openFeature(f.image)}
                   aria-label={`${t(L('View full image', 'ดูรูปเต็ม'))}: ${t(f.title)}`}
                 >
@@ -266,9 +269,9 @@ const sections = (project, openFeature, t) =>
                 </button>
               )}
               <div className="pd-feature-body">
-                <span className="pd-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{t(f.title)}</h3>
-                <p>{t(f.text)}</p>
+                <span className="pd-num" data-scroll-fade>{String(i + 1).padStart(2, '0')}</span>
+                <h3 data-scroll-fade><ScrollType>{t(f.title)}</ScrollType></h3>
+                <p data-scroll-fade>{t(f.text)}</p>
               </div>
             </li>
           ))}
@@ -281,7 +284,7 @@ const sections = (project, openFeature, t) =>
       body: (
         <ul className="pd-roles">
           {project.responsibilities.map((r, i) => (
-            <li key={i}>{t(r)}</li>
+            <li key={i} data-scroll-fade>{t(r)}</li>
           ))}
         </ul>
       ),
@@ -292,7 +295,7 @@ const sections = (project, openFeature, t) =>
       body: (
         <ul className="pd-stack">
           {project.stack.map((s) => (
-            <li key={s}>{s}</li>
+            <li key={s} data-scroll-fade>{s}</li>
           ))}
         </ul>
       ),
@@ -305,9 +308,9 @@ const sections = (project, openFeature, t) =>
           {project.pages.map((pg) => (
             <li key={pg.href}>
               <a href={pg.href}>
-                <b>{t(pg.name)}</b>
-                <small>{t(pg.desc)}</small>
-                <span aria-hidden="true">→</span>
+                <b data-scroll-fade>{t(pg.name)}</b>
+                <small data-scroll-fade>{t(pg.desc)}</small>
+                <span aria-hidden="true" data-scroll-fade>→</span>
               </a>
             </li>
           ))}
@@ -317,6 +320,7 @@ const sections = (project, openFeature, t) =>
   ].filter(Boolean);
 
 const ProjectDetail = () => {
+  useScrollFade();
   const { t } = useLang();
   const id = new URLSearchParams(window.location.search).get('id');
   const project = PROJECTS[id];
@@ -340,29 +344,28 @@ const ProjectDetail = () => {
       <main className="project-detail">
         {!project ? (
           <section id="home" className="container pd-missing">
-            <h1>{t(L('Project not found', 'ไม่พบผลงานนี้'))}</h1>
-            <a href={url('projects.html')} className="btn">
+            <h1 data-scroll-fade><ScrollType>{t(L('Project not found', 'ไม่พบผลงานนี้'))}</ScrollType></h1>
+            <a href={url('projects.html')} className="btn" data-scroll-fade>
               ← {t(L('Back to all projects', 'กลับไปหน้าผลงานทั้งหมด'))}
             </a>
           </section>
         ) : (
           <>
             <section id="home" className="container pd-hero">
-              <a href={url('projects.html')} className="pd-back">
+              <a href={url('projects.html')} className="pd-back" data-scroll-fade>
                 ← {t(L('All projects', 'ผลงานทั้งหมด'))}
               </a>
-              <span className="section-subtitle">Project</span>
-              <h1 className="pd-title">
-                {project.title}
-                <span className="dot">.</span>
+              <span className="section-subtitle" data-scroll-fade>Project</span>
+              <h1 className="pd-title" data-scroll-fade>
+                <ScrollType dot>{project.title}</ScrollType>
               </h1>
-              {project.tagline && <p className="pd-tagline">{t(project.tagline)}</p>}
+              {project.tagline && <p className="pd-tagline" data-scroll-fade>{t(project.tagline)}</p>}
 
               <dl className="pd-meta">
                 {project.meta.map((m) => (
                   <div key={m.label.en}>
-                    <dt>{t(m.label)}</dt>
-                    <dd>{t(m.value)}</dd>
+                    <dt data-scroll-fade>{t(m.label)}</dt>
+                    <dd data-scroll-fade>{t(m.value)}</dd>
                   </div>
                 ))}
               </dl>
@@ -381,8 +384,8 @@ const ProjectDetail = () => {
               {sections(project, openFeature, t).map((sec, idx) => (
                 <section key={sec.key} className="pd-block">
                   <div className="pd-block-head">
-                    <span>{String(idx + 1).padStart(2, '0')}</span>
-                    <h2>{t(sec.title)}</h2>
+                    <span data-scroll-fade>{String(idx + 1).padStart(2, '0')}</span>
+                    <h2 data-scroll-fade><ScrollType>{t(sec.title)}</ScrollType></h2>
                   </div>
                   {sec.body}
                 </section>
@@ -394,15 +397,16 @@ const ProjectDetail = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn--solid"
+                  data-scroll-fade
                 >
                   {t(L('View code on GitHub', 'ดูโค้ดบน GitHub'))} <span>↗</span>
                 </a>
                 {project.links?.map((l) => (
-                  <a key={l.href} href={l.href} className="btn">
+                  <a key={l.href} href={l.href} className="btn" data-scroll-fade>
                     {t(l.label)} <span>→</span>
                   </a>
                 ))}
-                <a href={url('projects.html')} className="btn">
+                <a href={url('projects.html')} className="btn" data-scroll-fade>
                   {t(L('All projects', 'ผลงานทั้งหมด'))} <span>→</span>
                 </a>
               </div>

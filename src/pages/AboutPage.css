@@ -155,7 +155,7 @@
   align-items: baseline;
 }
 
-.ap-block-head span {
+.ap-block-head > span {
   font-size: 13px;
   color: var(--gold);
   letter-spacing: 0.1em;

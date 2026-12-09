@@ -27,6 +27,7 @@ const AlbumDropdown = ({ galleries = [] }) => {
             <button
               type="button"
               key={i}
+              data-scroll-fade
               role="tab"
               aria-selected={isOpen}
               aria-expanded={isOpen}

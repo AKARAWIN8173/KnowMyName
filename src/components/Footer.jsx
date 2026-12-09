@@ -55,12 +55,12 @@ const Footer = ({ base = '' }) => {
 
       <div className="footer-cta">
         <div>
-          <h2>
+          <h2 data-scroll-fade>
             LET&apos;S CREATE SOMETHING
             <br />
             <span className="outline">EXTRAORDINARY</span> TOGETHER<span className="dot">.</span>
           </h2>
-          <p>
+          <p data-scroll-fade>
             {t({
               en: 'Have a project in mind, want some advice, to swap ideas or talk about working together?',
               th: 'หากคุณมีโปรเจกต์ที่สนใจ อยากปรึกษา แลกเปลี่ยนไอเดีย หรือพูดคุยเรื่องการร่วมงาน',
@@ -71,12 +71,13 @@ const Footer = ({ base = '' }) => {
         </div>
 
         <div className="email-box">
-          <span className="email-label">DIRECT EMAIL</span>
+          <span className="email-label" data-scroll-fade>DIRECT EMAIL</span>
           <div className="email-row">
-            <span className="email-text">{EMAIL}</span>
+            <span className="email-text" data-scroll-fade>{EMAIL}</span>
             <button
               type="button"
               className={`btn-copy ${copied ? 'copied' : ''}`}
+              data-scroll-fade
               onClick={handleCopy}
             >
               {copied ? (
@@ -97,7 +98,7 @@ const Footer = ({ base = '' }) => {
               )}
             </button>
           </div>
-          <a href={`mailto:${EMAIL}`} className="btn-send">
+          <a href={`mailto:${EMAIL}`} className="btn-send" data-scroll-fade>
             {t({ en: 'Send me an email', th: 'ส่งอีเมลหาผมทันที' })}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="22" y1="2" x2="11" y2="13" />
@@ -111,17 +112,17 @@ const Footer = ({ base = '' }) => {
 
       <div className="footer-grid">
         <div>
-          <p className="footer-alias">NiLAND0RN</p>
-          <a href={`${base}#home`} className="footer-logo">
+          <p className="footer-alias" data-scroll-fade>NiLAND0RN</p>
+          <a href={`${base}#home`} className="footer-logo" data-scroll-fade>
             AKARAWIN<sup>®</sup>
           </a>
-          <p className="footer-desc">
+          <p className="footer-desc" data-scroll-fade>
             {t({
               en: 'Full Stack & Backend Developer from the Information Technology department, Kamphaeng Phet Technical College',
               th: 'Full Stack & Backend Developer จากแผนกเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคกำแพงเพชร',
             })}
           </p>
-          <span className="footer-location">
+          <span className="footer-location" data-scroll-fade>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
@@ -131,15 +132,15 @@ const Footer = ({ base = '' }) => {
         </div>
 
         <div>
-          <h4 className="footer-title">NAVIGATION</h4>
+          <h4 className="footer-title" data-scroll-fade>NAVIGATION</h4>
           <ul className="footer-links">
             {navLinks.map((link) => (
               <li key={link.to}>
-                <a href={`${base}${link.to}`}>{t(link.label)}</a>
+                <a href={`${base}${link.to}`} data-scroll-fade>{t(link.label)}</a>
               </li>
             ))}
             <li>
-              <button type="button" className="footer-link-btn" onClick={openContact}>
+              <button type="button" className="footer-link-btn" onClick={openContact} data-scroll-fade>
                 {t({ en: 'Contact me', th: 'ติดต่อผม' })}
               </button>
             </li>
@@ -147,13 +148,13 @@ const Footer = ({ base = '' }) => {
         </div>
 
         <div>
-          <h4 className="footer-title">SOCIAL MEDIA</h4>
-          <p className="footer-social-desc">
+          <h4 className="footer-title" data-scroll-fade>SOCIAL MEDIA</h4>
+          <p className="footer-social-desc" data-scroll-fade>
             {t({ en: 'Follow and connect with me here.', th: 'ติดตามและเชื่อมต่อกับผมผ่านช่องทางต่าง ๆ' })}
           </p>
           <div className="footer-social">
             {socials.map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" data-scroll-fade>
                 {s.svg ?? <img src={s.icon} alt="" />}
                 {s.name}
               </a>
@@ -163,8 +164,8 @@ const Footer = ({ base = '' }) => {
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026 Akarawin. All rights reserved.</span>
-        <a href="#home">↑ {t({ en: 'Back to top', th: 'กลับขึ้นด้านบน' })}</a>
+        <span data-scroll-fade>© 2026 Akarawin. All rights reserved.</span>
+        <a href="#home" data-scroll-fade>↑ {t({ en: 'Back to top', th: 'กลับขึ้นด้านบน' })}</a>
       </div>
     </footer>
   );

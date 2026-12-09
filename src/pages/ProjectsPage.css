@@ -147,7 +147,6 @@
   overflow: hidden;
   background: var(--surface);
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-  animation: pp-in 0.5s ease both;
 }
 
 .pp-card:hover {
@@ -279,13 +278,6 @@
   border: 1px dashed var(--gold-line);
   border-radius: 18px;
   color: var(--muted);
-}
-
-@keyframes pp-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
 }
 
 @keyframes pp-shimmer {

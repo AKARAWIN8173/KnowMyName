@@ -1,4 +1,5 @@
 import './Skills.css';
+import ScrollType from './ScrollType';
 import { useLang } from '../i18n/context';
 
 const CDN = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
@@ -54,34 +55,32 @@ const Skills = () => {
     <section id="skills" className="section container skills">
       <header className="skills-head">
         <div>
-          <span className="section-subtitle">My skills &amp; expertise</span>
-          <h2 className="section-title">
-            TECHNICAL
-            <br />
-            PROFICIENCY<span className="dot">.</span>
+          <span className="section-subtitle" data-scroll-fade>My skills &amp; expertise</span>
+          <h2 className="section-title" data-scroll-fade>
+            <ScrollType dot>{'TECHNICAL\nPROFICIENCY'}</ScrollType>
           </h2>
         </div>
 
         <div className="skills-intro">
           {lang === 'th' ? (
-            <p>
+            <p data-scroll-fade>
               ผมถนัดพัฒนา <b>Frontend ด้วย React</b> และ <b>Backend ด้วย Node.js</b>{' '}
               ให้ความสำคัญกับโค้ดที่เป็นระเบียบ และระบบที่ตอบโจทย์การใช้งานจริง
             </p>
           ) : (
-            <p>
+            <p data-scroll-fade>
               I specialize in <b>Frontend with React</b> and <b>Backend with Node.js</b>, with a
               focus on clean code and systems that solve real-world needs.
             </p>
           )}
           <div className="skills-meta">
-            <span>
+            <span data-scroll-fade>
               <b>{total}</b> skills
             </span>
-            <span>
+            <span data-scroll-fade>
               <b>{groups.length}</b> categories
             </span>
-            <span className="skills-legend">
+            <span className="skills-legend" data-scroll-fade>
               <i /> Core stack
             </span>
           </div>
@@ -91,17 +90,18 @@ const Skills = () => {
       <ol className="skills-list">
         {groups.map((group, index) => (
           <li className="skills-row" key={group.title}>
-            <span className="skills-num">{String(index + 1).padStart(2, '0')}</span>
+            <span className="skills-num" data-scroll-fade>{String(index + 1).padStart(2, '0')}</span>
 
             <div className="skills-cat">
-              <h3>{group.title}</h3>
-              <p>{t(group.desc)}</p>
+              <h3 data-scroll-fade><ScrollType>{group.title}</ScrollType></h3>
+              <p data-scroll-fade>{t(group.desc)}</p>
             </div>
 
             <ul className="skills-chips">
               {group.skills.map((skill) => (
                 <li
                   key={skill.name}
+                  data-scroll-fade
                   className={`chip ${skill.core ? 'is-core' : ''} ${skill.invert ? 'is-invert' : ''} ${
                     skill.light ? 'is-light' : ''
                   }`}

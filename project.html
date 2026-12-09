@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles/page-loading.css" />
     <title>Project — AKARAWIN</title>
     <meta name="description" content="Project details by Akarawin Tyesang (AKARAWIN)" />
     <meta property="og:title" content="AKARAWIN — FullStack & Backend Developer" />
@@ -14,7 +15,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="page-loader" role="status">
+        <div class="page-loader-scene" aria-hidden="true">
+          <span class="page-loader-king"></span>
+          <div class="page-loader-name">
+            <span class="page-loader-title">AKARAWIN</span>
+            <span class="page-loader-alias">NILAND0RN</span>
+          </div>
+        </div>
+        <span class="page-loader-label">Loading page…</span>
+      </div>
+    </div>
     <script type="module" src="/src/entries/project.jsx"></script>
   </body>
 </html>

@@ -181,7 +181,7 @@
 
 /* ชื่อใช้ฟอนต์ serif แบบเดิม */
 .hero-name {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--wordmark-font);
 }
 
 .hero-name h1 {

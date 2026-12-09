@@ -2,6 +2,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import TornCollage from '../components/TornCollage';
 import AlbumDropdown from '../components/AlbumDropdown';
+import ScrollType from '../components/ScrollType';
+import ProfileIntro from '../components/ProfileIntro';
 import esport1 from '../assets/esport/esport-1.jpg';
 import esport2 from '../assets/esport/esport-2.jpg';
 import esport3 from '../assets/esport/esport-3.jpg';
@@ -35,6 +37,7 @@ import profile from '../assets/profile.jpg';
 import { useLang } from '../i18n/context';
 import './AboutPage.css';
 import { BASE, url } from '../utils/url';
+import useScrollFade from '../utils/useScrollFade';
 
 /*
   ===== หน้า "ทำความรู้จักผม" (about.html) =====
@@ -59,12 +62,12 @@ const L = (en, th) => ({ en, th });
 const data = {
   nameTh: 'อัครวินท์ ต่ายแสง',
   nameEn: 'Akarawin Tyesang',
-  nicknames: L('Tham / Nirun', 'ธาม / นิรันด์'),
+  nicknames: L('Time / Niland', 'ธาม / นิรันด์'),
   roles: ['FullStack Developer', 'BackEnd Developer', 'Graphic Design'],
 
   facts: [
     { label: L('Name', 'ชื่อ'), value: L('Akarawin Tyesang', 'อัครวินท์ ต่ายแสง') },
-    { label: L('Nickname', 'ชื่อเล่น'), value: L('Tham / Nirun', 'ธาม / นิรันด์') },
+    { label: L('Nickname', 'ชื่อเล่น'), value: L('Time / Niland', 'ธาม / นิรันด์') },
     { label: L('Birthday', 'วันเกิด'), value: L('8 October 2006', '8 ตุลาคม 2006') },
     { label: L('Age', 'อายุ'), value: L(`${getAge(BIRTHDAY)} years`, `${getAge(BIRTHDAY)} ปี`) },
     { label: L('Province', 'จังหวัด'), value: L('Kamphaeng Phet, Thailand', 'กำแพงเพชร') },
@@ -284,12 +287,14 @@ const data = {
 };
 
 // แสดงข้อความตามภาษา ถ้าเป็นช่องที่ยังไม่ได้กรอก [ ... ] จะใส่ class ให้ดูจาง
-const T = ({ children, as: Tag = 'span', className = '' }) => {
+const T = ({ children, as: Tag = 'span', className = '', typeOnScroll = false, ...props }) => {
   const { t } = useLang();
   const text = t(children);
   const isPlaceholder = typeof text === 'string' && text.trim().startsWith('[');
   return (
-    <Tag className={`${className} ${isPlaceholder ? 'is-placeholder' : ''}`.trim()}>{text}</Tag>
+    <Tag {...props} className={`${className} ${isPlaceholder ? 'is-placeholder' : ''}`.trim()}>
+      {typeOnScroll ? <ScrollType>{text}</ScrollType> : text}
+    </Tag>
   );
 };
 
@@ -297,23 +302,23 @@ const Timeline = ({ items }) => (
   <ol className="ap-timeline">
     {items.map((item, i) => (
       <li key={i}>
-        <T className="ap-period">{item.period}</T>
+        <T className="ap-period" data-scroll-fade>{item.period}</T>
         <div>
-          <T as="h3">{item.title}</T>
+          <T as="h3" data-scroll-fade typeOnScroll>{item.title}</T>
           {item.place && (
-            <T as="p" className="ap-place">
+            <T as="p" className="ap-place" data-scroll-fade>
               {item.place}
             </T>
           )}
           {item.note && (
-            <T as="p" className="ap-note">
+            <T as="p" className="ap-note" data-scroll-fade>
               {item.note}
             </T>
           )}
           {item.roles && (
             <ul className="ap-roles-sm">
               {item.roles.map((r, k) => (
-                <T as="li" key={k}>
+                <T as="li" key={k} data-scroll-fade>
                   {r}
                 </T>
               ))}
@@ -322,7 +327,7 @@ const Timeline = ({ items }) => (
           {item.points && (
             <ul className="ap-points">
               {item.points.map((pt, k) => (
-                <T as="li" key={k}>
+                <T as="li" key={k} data-scroll-fade>
                   {pt}
                 </T>
               ))}
@@ -335,17 +340,21 @@ const Timeline = ({ items }) => (
   </ol>
 );
 
-const Block = ({ id, num, title, children }) => (
-  <section id={id} className="ap-block">
-    <div className="ap-block-head">
-      <span>{num}</span>
-      <T as="h2">{title}</T>
-    </div>
-    <div className="ap-block-body">{children}</div>
-  </section>
-);
+const Block = ({ id, num, title, children }) => {
+  const { t } = useLang();
+  return (
+    <section id={id} className="ap-block">
+      <div className="ap-block-head">
+        <span data-scroll-fade>{num}</span>
+        <h2 data-scroll-fade><ScrollType>{t(title)}</ScrollType></h2>
+      </div>
+      <div className="ap-block-body">{children}</div>
+    </section>
+  );
+};
 
 const AboutPage = () => {
+  useScrollFade();
   const { lang, t } = useLang();
   return (
     <>
@@ -353,40 +362,25 @@ const AboutPage = () => {
       <main className="about-page">
         {/* ---------- Intro ---------- */}
         <section id="home" className="ap-hero container">
-          <a href={url('#about')} className="ap-back">
+          <a href={url('#about')} className="ap-back" data-scroll-fade>
             ← {t(L('Back to home', 'กลับหน้าหลัก'))}
           </a>
 
           <div className="ap-hero-grid">
             <div>
-              <span className="section-subtitle">Know me</span>
-              <h1 className="ap-title">
-                {data.nameEn}
-                <span className="dot">.</span>
+              <span className="section-subtitle" data-scroll-fade>Know me</span>
+              <h1 className="ap-title" data-scroll-fade>
+                <ScrollType dot>{data.nameEn}</ScrollType>
               </h1>
-              <p className="ap-name-th">
+              <p className="ap-name-th" data-scroll-fade>
                 {lang === 'th' ? data.nameTh : 'Nickname'} <span>— {t(data.nicknames)}</span>
               </p>
 
-              {lang === 'th' ? (
-                <p className="ap-lead">
-                  สวัสดีครับ ผมชื่อ <em>อัครวินท์ ต่ายแสง</em> <span className="nb">ชื่อเล่น</span> <em>ธาม</em>{' '}
-                  หรือจะเรียก <em>นิรันด์</em> ก็ได้ครับ ปัจจุบันกำลังศึกษาอยู่ระดับ <strong>ปวส.</strong>{' '}
-                  <strong>สาขาเทคโนโลยีสารสนเทศ</strong> ที่ <strong>วิทยาลัยเทคนิคกำแพงเพชร</strong>
-                </p>
-              ) : (
-                <p className="ap-lead">
-                  Hi, I&apos;m <em>Akarawin Tyesang</em> — you can call me <em>Tham</em> or{' '}
-                  <em>Nirun</em>. I&apos;m currently studying for a{' '}
-                  <strong>Higher Vocational Diploma</strong> in{' '}
-                  <strong>Information Technology</strong> at{' '}
-                  <strong>Kamphaeng Phet Technical College</strong>.
-                </p>
-              )}
+              <ProfileIntro className="ap-lead" />
 
               <ul className="ap-roles">
                 {data.roles.map((r) => (
-                  <li key={r}>{r}</li>
+                  <li key={r} data-scroll-fade>{r}</li>
                 ))}
               </ul>
             </div>
@@ -416,8 +410,8 @@ const AboutPage = () => {
             <dl className="ap-facts">
               {data.facts.map((f) => (
                 <div key={f.label.en}>
-                  <T as="dt">{f.label}</T>
-                  <T as="dd">{f.value}</T>
+                  <T as="dt" data-scroll-fade>{f.label}</T>
+                  <T as="dd" data-scroll-fade typeOnScroll>{f.value}</T>
                 </div>
               ))}
             </dl>
@@ -438,7 +432,7 @@ const AboutPage = () => {
           <Block num="04" title={L('Interests', 'ความสนใจ')}>
             <ul className="ap-chips">
               {data.interests.map((it, k) => (
-                <T as="li" key={k}>
+                <T as="li" key={k} data-scroll-fade>
                   {it}
                 </T>
               ))}
@@ -446,14 +440,14 @@ const AboutPage = () => {
           </Block>
 
           <Block num="05" title={L('Goal', 'เป้าหมาย')}>
-            <T as="p" className="ap-goal">
+            <T as="p" className="ap-goal" data-scroll-fade>
               {data.goal}
             </T>
             <div className="ap-actions">
-              <a href={url('#project')} className="btn btn--solid">
+              <a href={url('#project')} className="btn btn--solid" data-scroll-fade>
                 {t(L('See my work', 'ดูผลงานของผม'))} <span>→</span>
               </a>
-              <a href={url('#skills')} className="ap-link">
+              <a href={url('#skills')} className="ap-link" data-scroll-fade>
                 {t(L('Skills', 'ทักษะและความสามารถ'))}
               </a>
             </div>

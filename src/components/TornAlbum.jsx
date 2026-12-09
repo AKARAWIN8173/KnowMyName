@@ -72,8 +72,8 @@ const TornAlbum = ({ title = '', images = [], showHead = true, variant = 'torn',
     <div className={`album album--${variant}`}>
       {showHead && (
         <div className="album-head">
-          <span>{t(title)}</span>
-          <span>
+          <span data-scroll-fade>{t(title)}</span>
+          <span data-scroll-fade>
             {images.length} {images.length === 1 ? 'photo' : 'photos'} ·{' '}
             {t({ en: 'hover to spread', th: 'ชี้เพื่อกางรูป' })}
           </span>
@@ -85,6 +85,7 @@ const TornAlbum = ({ title = '', images = [], showHead = true, variant = 'torn',
           <button
             type="button"
             key={img.src}
+            data-scroll-fade
             className="album-item"
             style={positions[i]}
             onClick={() => setActive(i)}

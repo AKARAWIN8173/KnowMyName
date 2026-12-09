@@ -10,6 +10,7 @@ import shot1 from '../assets/portfolio/shot-1.jpg';
 import shot2 from '../assets/portfolio/shot-2.jpg';
 import shot3 from '../assets/portfolio/shot-3.jpg';
 import TornAlbum from './TornAlbum';
+import ScrollType from './ScrollType';
 import { useLang } from '../i18n/context';
 import { url } from '../utils/url';
 
@@ -129,12 +130,12 @@ const Project = () => {
     <section id="project" className="section container">
       <div className="project-head">
         <div>
-          <span className="section-subtitle">Selected work</span>
-          <h2 className="section-title">
-            PROJECTS<span className="dot">.</span>
+          <span className="section-subtitle" data-scroll-fade>Selected work</span>
+          <h2 className="section-title" data-scroll-fade>
+            <ScrollType dot>PROJECTS</ScrollType>
           </h2>
         </div>
-        <p>
+        <p data-scroll-fade>
           {t({
             en: 'Work I have built myself — from interface design all the way to the back end.',
             th: 'ผลงานที่ผมลงมือทำ ตั้งแต่ออกแบบหน้าตาไปจนถึงระบบหลังบ้าน',
@@ -156,7 +157,7 @@ const Project = () => {
                 />
               </div>
             ) : (
-              <div className="project-img">
+              <div className="project-img" data-scroll-fade>
                 {project.image && <img src={project.image} alt={project.title} loading="lazy" />}
                 {project.preview === 'portfolio' && <PortfolioPreview />}
                 {!project.image && !project.preview && (
@@ -171,18 +172,20 @@ const Project = () => {
             )}
 
             <div className="project-info">
-              <span className="project-num">
+              <span className="project-num" data-scroll-fade>
                 {String(index + 1).padStart(2, '0')}
                 {project.year && ` — ${project.year}`}
               </span>
-              <h3 className={project.placeholder ? 'is-placeholder' : ''}>{project.title}</h3>
-              <p>{t(project.description)}</p>
+              <h3 className={project.placeholder ? 'is-placeholder' : ''} data-scroll-fade>
+                <ScrollType>{project.title}</ScrollType>
+              </h3>
+              <p data-scroll-fade>{t(project.description)}</p>
               <div className="project-tags">
                 {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
+                  <span key={tag} data-scroll-fade>{tag}</span>
                 ))}
               </div>
-              <a href={project.link || undefined} className="btn" aria-disabled={!project.link}>
+              <a href={project.link || undefined} className="btn" aria-disabled={!project.link} data-scroll-fade>
                 {t({ en: 'View more', th: 'ดูเพิ่มเติม' })} <span>→</span>
               </a>
             </div>
@@ -191,7 +194,7 @@ const Project = () => {
       </div>
 
       <div className="project-all">
-        <a href={url('projects.html')} className="btn btn--solid">
+        <a href={url('projects.html')} className="btn btn--solid" data-scroll-fade>
           {t({ en: 'View all projects', th: 'ดูผลงานทั้งหมด' })} <span>→</span>
         </a>
       </div>

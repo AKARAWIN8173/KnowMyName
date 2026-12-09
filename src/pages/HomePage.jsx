@@ -4,8 +4,11 @@ import Aboutme from '../components/Aboutme'
 import Skills from '../components/Skills'
 import Project from '../components/Project'
 import Footer from '../components/Footer'
+import useScrollFade from '../utils/useScrollFade'
 
 function HomePage() {
+  useScrollFade()
+
   return (
     <>
       <Navbar />
